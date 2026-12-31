@@ -72,6 +72,29 @@
   @keyframes spin-rays { to { transform: rotate(360deg); } }
   @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
   .sun-rays { transform-origin: 200px 200px; animation: spin-rays 70s linear infinite; }
+  @keyframes sun-bob { 0%, 100% { transform: translateY(-4px) rotate(-3deg); } 50% { transform: translateY(5px) rotate(3deg); } }
+  @keyframes sun-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+  @keyframes sun-ray { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.32); } }
+  @keyframes sun-glow { 0%, 100% { transform: scale(0.9); opacity: 0.35; } 50% { transform: scale(1.22); opacity: 0.7; } }
+  @keyframes sun-cheek { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  @keyframes sun-laugh { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12, 1.3); } }
+  @keyframes cloud { from { transform: translateX(-14rem); } to { transform: translateX(100%); } }
+  @keyframes balloon { 0% { transform: translate(0, 0) rotate(-5deg); } 25% { transform: translate(16px, -32svh) rotate(5deg); } 50% { transform: translate(-10px, -65svh) rotate(-5deg); } 75% { transform: translate(14px, -98svh) rotate(5deg); } 100% { transform: translate(0, -150svh) rotate(-5deg); } }
+  @keyframes butterfly { 0%, 100% { transform: translate(0, 0) rotate(8deg); } 20% { transform: translate(70px, -50px) rotate(20deg); } 45% { transform: translate(130px, 10px) rotate(-6deg); } 65% { transform: translate(60px, 40px) rotate(-18deg); } 85% { transform: translate(-30px, -20px) rotate(-8deg); } }
+  @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+  @keyframes letter-hop { 0%, 9%, 100% { transform: none; } 3% { transform: translateY(-16%) rotate(-4deg); } 6% { transform: translateY(0) scaleY(0.93); } }
+  .sun-glow, .sun-face, .sun-eyes, .sun-cheek, .sun-laugh, .wings { transform-box: fill-box; transform-origin: center; }
+  .sun-glow { animation: sun-glow 4s ease-in-out infinite; }
+  .sun-face { animation: sun-bob 4.5s ease-in-out infinite; }
+  .sun-eyes { animation: sun-blink 4.2s linear infinite; }
+  .sun-cheek { animation: sun-cheek 2.2s ease-in-out infinite; }
+  .sun-laugh { transform-origin: 50% 0; animation: sun-laugh 0.26s ease-in-out infinite; }
+  .sun-ray { transform-box: fill-box; transform-origin: 50% 100%; animation: sun-ray 2.2s ease-in-out infinite; }
+  .cloud { animation: cloud 80s linear infinite; }
+  .balloon { animation: balloon 18s linear infinite; }
+  .butterfly { animation: butterfly 13s ease-in-out infinite; }
+  .wings { animation: flap 0.22s ease-in-out infinite alternate; }
+  .letter-hop { transform-origin: 50% 100%; animation: letter-hop 9s ease-in-out infinite; }
   .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
 }
 

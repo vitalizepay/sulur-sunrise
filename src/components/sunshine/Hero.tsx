@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useAnimationControls, useMotionValue, useSpring } from "framer-motion";
 import { Phone } from "lucide-react";
 import { creatures } from "./creatures";
 
 const Sun = () => {
+  const controls = useAnimationControls();
+  const [happy, setHappy] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(timer.current), []);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const x = useSpring(mx, { stiffness: 120, damping: 16 });
@@ -18,31 +22,93 @@ const Sun = () => {
     return () => window.removeEventListener("pointermove", look);
   }, [mx, my]);
 
+  const giggle = () => {
+    setHappy(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setHappy(false), 1300);
+    controls.start({ rotate: [0, -14, 12, -9, 6, 0], scale: [1, 1.1, 1.05, 1.1, 1.03, 1], transition: { duration: 1.1 } });
+  };
+
   return (
-    <motion.svg
-      viewBox="0 0 400 400"
-      aria-hidden="true"
+    <motion.button
+      type="button"
+      aria-label="Tickle the sun"
+      onClick={giggle}
       initial={{ y: 320 }}
       animate={{ y: 0 }}
       transition={{ type: "spring", stiffness: 38, damping: 11 }}
-      className="pointer-events-none absolute -right-16 -top-4 w-52 sm:w-72 lg:right-[5%] lg:top-6 lg:w-[25rem]"
+      className="absolute -right-16 -top-4 w-52 cursor-pointer touch-manipulation select-none rounded-full sm:w-72 lg:right-[5%] lg:top-6 lg:w-[25rem]"
     >
-      <g className="sun-rays">
-        {Array.from({ length: 14 }, (_, i) => (
-          <rect key={i} x="189" y={i % 2 ? 14 : 28} width="22" height={i % 2 ? 58 : 42} rx="11" fill={i % 2 ? "#FFB700" : "#F58B2B"} transform={`rotate(${(i * 360) / 14} 200 200)`} />
-        ))}
-      </g>
-      <circle cx="200" cy="200" r="116" fill="#FFCB2E" />
-      <circle cx="138" cy="226" r="17" fill="#F9A03F" /><circle cx="262" cy="226" r="17" fill="#F9A03F" />
-      <circle cx="162" cy="184" r="23" fill="#fff" /><circle cx="238" cy="184" r="23" fill="#fff" />
-      <motion.g style={{ x, y }}>
-        <circle cx="162" cy="184" r="12" fill="#16235E" /><circle cx="238" cy="184" r="12" fill="#16235E" />
-        <circle cx="166" cy="179" r="4" fill="#fff" /><circle cx="242" cy="179" r="4" fill="#fff" />
-      </motion.g>
-      <path d="M154 232q46 58 92 0Z" fill="#B3202A" /><path d="M176 253q24-12 48 0q-24 18-48 0Z" fill="#F58BA8" />
-    </motion.svg>
+      <motion.svg viewBox="0 0 400 400" aria-hidden="true" animate={controls} className="block w-full overflow-visible">
+        <circle className="sun-glow" cx="200" cy="200" r="150" fill="#FFE48A" />
+        <g className="sun-rays">
+          {Array.from({ length: 14 }, (_, i) => (
+            <g key={i} transform={`rotate(${(i * 360) / 14} 200 200)`}>
+              <rect className="sun-ray" style={{ animationDelay: `${i % 2 ? -1.1 : 0}s` }} x="189" y={i % 2 ? 14 : 28} width="22" height={i % 2 ? 58 : 42} rx="11" fill={i % 2 ? "#FFB700" : "#F58B2B"} />
+            </g>
+          ))}
+        </g>
+        <g className="sun-face">
+          <circle cx="200" cy="200" r="116" fill="#FFCB2E" />
+          <circle className="sun-cheek" cx="138" cy="226" r="17" fill="#F9A03F" /><circle className="sun-cheek" cx="262" cy="226" r="17" fill="#F9A03F" />
+          {happy ? (
+            <path d="M140 190q22-30 44 0M216 190q22-30 44 0" fill="none" stroke="#16235E" strokeWidth="9" strokeLinecap="round" />
+          ) : (
+            <g className="sun-eyes">
+              <circle cx="162" cy="184" r="23" fill="#fff" /><circle cx="238" cy="184" r="23" fill="#fff" />
+              <motion.g style={{ x, y }}>
+                <circle cx="162" cy="184" r="12" fill="#16235E" /><circle cx="238" cy="184" r="12" fill="#16235E" />
+                <circle cx="166" cy="179" r="4" fill="#fff" /><circle cx="242" cy="179" r="4" fill="#fff" />
+              </motion.g>
+            </g>
+          )}
+          <g className={happy ? "sun-laugh" : undefined}>
+            <path d="M154 232q46 58 92 0Z" fill="#B3202A" /><path d="M176 253q24-12 48 0q-24 18-48 0Z" fill="#F58BA8" />
+          </g>
+        </g>
+      </motion.svg>
+    </motion.button>
   );
 };
+
+/** Clouds, balloons and butterflies. Decoration only, so it sits behind the words and ignores taps. */
+const Sky = () => (
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    {[
+      { top: "15%", w: "w-32 lg:w-48", t: 75, d: -10 },
+      { top: "36%", w: "w-24 lg:w-36", t: 100, d: -62 },
+      { top: "56%", w: "w-28 lg:w-40", t: 88, d: -40 },
+    ].map((c) => (
+      <div key={c.top} className="cloud absolute left-0 w-full" style={{ top: c.top, animationDuration: `${c.t}s`, animationDelay: `${c.d}s` }}>
+        <svg viewBox="0 0 160 80" className={c.w}><path d="M34 70a24 24 0 0 1 0-48a34 34 0 0 1 62-6a27 27 0 0 1 36 20a18 18 0 0 1-4 34Z" fill="#fff" /></svg>
+      </div>
+    ))}
+    {[
+      { left: "72%", cls: "max-lg:hidden", fill: "#D92B36", t: 17, d: -3 },
+      { left: "60%", cls: "max-lg:hidden", fill: "#1746C9", t: 21, d: -13 },
+      { left: "91%", cls: "", fill: "#7B3F98", t: 19, d: -8 },
+    ].map((b) => (
+      <div key={b.left} className={`balloon absolute top-full ${b.cls}`} style={{ left: b.left, animationDuration: `${b.t}s`, animationDelay: `${b.d}s` }}>
+        <svg viewBox="0 0 60 130" className="w-9 lg:w-12">
+          <path d="M30 72q-10 14 0 28t0 28" fill="none" stroke="#16235E" strokeWidth="2" />
+          <ellipse cx="30" cy="34" rx="26" ry="32" fill={b.fill} /><path d="M24 74l6-9l6 9Z" fill={b.fill} />
+          <ellipse cx="20" cy="22" rx="5" ry="9" fill="#fff" opacity=".55" transform="rotate(20 20 22)" />
+        </svg>
+      </div>
+    ))}
+    {[
+      { cls: "left-[52%] top-[77%] lg:left-[60%] lg:top-[58%]", fill: "#F2699A", d: 0 },
+      { cls: "left-[78%] top-[66%] max-lg:hidden", fill: "#F26A1B", d: -6 },
+    ].map((b) => (
+      <div key={b.fill} className={`butterfly absolute ${b.cls}`} style={{ animationDelay: `${b.d}s` }}>
+        <svg viewBox="0 0 60 50" className="w-9 lg:w-12">
+          <g className="wings"><path d="M30 26Q4-8 4 16q0 12 26 10Q6 30 14 42q8 8 16-16Z" fill={b.fill} /><path d="M30 26Q56-8 56 16q0 12-26 10Q54 30 46 42q-8 8-16-16Z" fill={b.fill} /></g>
+          <path d="M30 14v24M30 14q-2-8-8-9M30 14q2-8 8-9" fill="none" stroke="#16235E" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      </div>
+    ))}
+  </div>
+);
 
 const Tulip = ({ x, h, fill, delay }: { x: number; h: number; fill: string; delay: number }) => (
   <g transform={`translate(${x} ${120 - h})`}>
@@ -65,14 +131,15 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-wall pt-24">
+      <Sky />
       <Sun />
-      <div className="container relative z-10 flex-1 pb-6 pt-24 sm:pt-16 lg:pt-4">
+      <div className="container pointer-events-none relative z-10 flex-1 [&>*]:pointer-events-auto pb-6 pt-24 sm:pt-16 lg:pt-4">
         <p className="mb-4 w-fit -rotate-1 rounded-lg bg-white px-4 pb-1 pt-1.5 font-display text-lg font-bold">Admissions open for 2026–2027</p>
         <h1 className="max-w-[11ch] text-[clamp(3.4rem,8vw,6.75rem)] font-black leading-[0.92] tracking-[-0.02em] text-royal">Little steps, big dreams!</h1>
         <p className="mt-5 max-w-[34rem] text-lg md:text-xl">
           Sunshine Pre School &amp; Academy is a play-based preschool and day care in Coimbatore, where every little learner is safe, loved and busy making things.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
+        <div className="mt-7 flex w-fit flex-wrap items-center gap-x-5 gap-y-4">
           <a href="#admissions" className="btn btn-sun">Book a visit</a>
           <a href="tel:+917871715444" className="inline-flex min-h-[3rem] items-center gap-2 font-display text-xl font-bold text-royal underline decoration-sun decoration-4 underline-offset-8">
             <Phone className="h-5 w-5" aria-hidden="true" /> 78717 15444
@@ -112,7 +179,7 @@ const Hero = () => {
                   </motion.svg>
                 )}
               </AnimatePresence>
-              <span className="relative block text-center font-display text-[clamp(3.6rem,12.5vw,9rem)] font-black leading-[0.86]" style={{ color: c.colour }}>{c.letter}</span>
+              <span className="letter-hop relative block text-center font-display text-[clamp(3.6rem,12.5vw,9rem)] font-black leading-[0.86]" style={{ color: c.colour, animationDelay: `${3 + i * 0.13}s` }}>{c.letter}</span>
             </motion.button>
           ))}
         </div>
