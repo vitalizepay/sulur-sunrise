@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { extraClasses } from "./ExtraClasses";
 
-const programs = ["Day Care", "After School Care", "Play Group", "Pre KG", "LKG", "UKG", "Handwriting Classes"];
+const programs = [
+  "Day Care", "After School Care", "Play Group", "Pre KG", "LKG", "UKG", "Handwriting Classes",
+  ...extraClasses.map((c) => c.ask).filter((p) => p !== "Day Care"),
+];
 
 type Props = { program: string; onProgramChange: (program: string) => void };
 
@@ -43,7 +47,7 @@ const Admissions = ({ program, onProgramChange }: Props) => {
         </div>
         <form onSubmit={submit} className="grid gap-5 rounded-2xl bg-white p-6 text-ink sm:grid-cols-2 md:p-9">
           <div><label className={label} htmlFor="enquiry-student">Child's name</label><input required {...bind("student")} /></div>
-          <div><label className={label} htmlFor="enquiry-age">Child's age</label><input required type="number" min="1" max="10" inputMode="numeric" {...bind("age")} /></div>
+          <div><label className={label} htmlFor="enquiry-age">Child's age</label><input required placeholder="8 months, 5 years…" {...bind("age")} /></div>
           <div><label className={label} htmlFor="enquiry-parent">Your name</label><input required autoComplete="name" {...bind("parent")} /></div>
           <div><label className={label} htmlFor="enquiry-phone">Your phone number</label><input required type="tel" autoComplete="tel" {...bind("phone")} /></div>
           <div className="sm:col-span-2">

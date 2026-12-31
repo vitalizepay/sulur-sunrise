@@ -7,6 +7,7 @@ export const links = [
   { href: "#about", label: "About" },
   { href: "#programs", label: "Programs" },
   { href: "#activities", label: "Activities" },
+  { href: "#extra-classes", label: "Classes" },
   { href: "#gallery", label: "Campus" },
   { href: "#admissions", label: "Admissions" },
   { href: "#contact", label: "Contact" },
@@ -19,7 +20,7 @@ const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50 bg-white">
       <div className="container flex h-[4.75rem] items-center justify-between">
         <a href="#home" className="shrink-0"><img src={logo} alt="Sunshine Pre School & Academy, home" width={520} height={235} className="h-14 w-auto" /></a>
-        <nav aria-label="Main" className="hidden items-center gap-7 font-display text-lg font-bold lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 whitespace-nowrap font-display xl:gap-7 text-lg font-bold lg:flex">
           {links.map((l) => <a key={l.href} href={l.href} className="py-3 decoration-sun decoration-4 underline-offset-8 hover:underline">{l.label}</a>)}
           <a href="#admissions" className="btn btn-royal !min-h-[2.75rem] !px-5 !text-base">Book a visit</a>
         </nav>

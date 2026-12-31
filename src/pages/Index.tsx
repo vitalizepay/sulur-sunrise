@@ -5,6 +5,7 @@ import Hero from "@/components/sunshine/Hero";
 import About from "@/components/sunshine/About";
 import Programs from "@/components/sunshine/Programs";
 import Activities from "@/components/sunshine/Activities";
+import ExtraClasses from "@/components/sunshine/ExtraClasses";
 import Campus from "@/components/sunshine/Campus";
 import Testimonials from "@/components/sunshine/Testimonials";
 import Admissions from "@/components/sunshine/Admissions";
@@ -24,6 +25,7 @@ const Index = () => {
         <About />
         <Programs onAsk={setProgram} />
         <Activities />
+        <ExtraClasses onAsk={setProgram} />
         <Campus />
         <Testimonials />
         <Admissions program={program} onProgramChange={setProgram} />
