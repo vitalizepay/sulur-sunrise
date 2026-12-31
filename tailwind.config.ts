@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Fredoka", "sans-serif"],
-        body: ["Quicksand", "sans-serif"],
+        display: ["Grandstander Variable", "Trebuchet MS", "sans-serif"],
+        body: ["Andika", "Trebuchet MS", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -28,15 +28,15 @@ export default {
         accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
         popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
-        sunshine: {
-          blue: "hsl(var(--sunshine-blue))",
-          "blue-deep": "hsl(var(--sunshine-blue-deep))",
-          yellow: "hsl(var(--sunshine-yellow))",
-          pink: "hsl(var(--sunshine-pink))",
-          mint: "hsl(var(--sunshine-mint))",
-          lavender: "hsl(var(--sunshine-lavender))",
-          peach: "hsl(var(--sunshine-peach))",
-        },
+        // Picked from the school's painted walls and logo
+        wall: "#FBE6F3",
+        rose: "#F58BA8",
+        lilac: "#DDBFF0",
+        ink: "#16235E",
+        royal: "#1746C9",
+        sun: "#FFCB2E",
+        leaf: "#1E8A3C",
+        paint: "#D92B36",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

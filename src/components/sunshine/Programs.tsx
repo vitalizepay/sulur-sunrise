@@ -1,53 +1,77 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import handwritingImg from "@/assets/handwriting.png";
+import handwriting from "@/assets/handwriting.webp";
+import { creatures } from "./creatures";
 
-const programs = [
-  { emoji: "🍼", title: "Day Care", desc: "Safe, loving care for your little ones throughout the day.", color: "bg-sunshine-pink/20" },
-  { emoji: "🎒", title: "After School Care", desc: "Homework help, snacks and play after school hours.", color: "bg-sunshine-mint/20" },
-  { emoji: "🧸", title: "Play Group", desc: "Where tiny tots make their first friends through play.", color: "bg-sunshine-yellow/30" },
-  { emoji: "🎨", title: "Pre KG", desc: "Creative foundations with colors, sounds and stories.", color: "bg-sunshine-lavender/30" },
-  { emoji: "📚", title: "LKG", desc: "Letters, numbers and curiosity-led discovery.", color: "bg-sunshine-peach/30" },
-  { emoji: "✏️", title: "UKG", desc: "School-ready skills with confidence and joy.", color: "bg-sunshine-blue/20" },
-  { image: handwritingImg, title: "Handwriting Classes", desc: "Beautiful penmanship and fine motor skills through fun practice.", color: "bg-sunshine-yellow/30" },
+const steps = [
+  { title: "Play Group", desc: "Where tiny tots make their first friends through play.", bg: "bg-sun", h: "lg:h-[15rem]", w: "w-[82%]" },
+  { title: "Pre KG", desc: "Creative foundations with colours, sounds and stories.", bg: "bg-rose", h: "lg:h-[19rem]", w: "w-[88%]" },
+  { title: "LKG", desc: "Letters, numbers and curiosity-led discovery.", bg: "bg-lilac", h: "lg:h-[23rem]", w: "w-[94%]" },
+  { title: "UKG", desc: "School-ready skills with confidence and joy.", bg: "bg-[#8ED6A0]", h: "lg:h-[27rem]", w: "w-full" },
+];
+const alongside = [
+  { title: "Day Care", desc: "Safe, loving care for your little ones throughout the day." },
+  { title: "After School Care", desc: "Homework help, snacks and play after school hours." },
 ];
 
-const Programs = () => (
-  <section id="programs" className="py-20 md:py-28 bg-gradient-sky relative overflow-hidden">
-    <div className="container">
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center max-w-2xl mx-auto mb-16">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-white shadow-soft text-sunshine-blue-deep font-bold text-sm mb-4">Our Programs</span>
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">Programs That <span className="text-gradient-blue">Spark Joy</span></h2>
-        <p className="text-lg text-muted-foreground">Age-appropriate programs designed to nurture every stage of your child's early years.</p>
-      </motion.div>
+const Programs = ({ onAsk }: { onAsk: (program: string) => void }) => {
+  const [active, setActive] = useState(0);
+  const duck = creatures[3].art;
+  const ask = (p: string, colour = "text-royal") => (
+    <a href="#admissions" onClick={() => onAsk(p)} className={`inline-flex min-h-[2.75rem] items-center font-display text-lg font-bold underline decoration-2 underline-offset-4 ${colour}`}>
+      Ask about {p}
+    </a>
+  );
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {programs.map((p, i) => (
-          <motion.div
-            key={p.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08 }}
-            whileHover={{ y: -8 }}
-            className="group relative rounded-3xl bg-white p-8 shadow-card hover:shadow-bright transition-all"
-          >
-            <div className={`w-20 h-20 rounded-2xl ${p.color} flex items-center justify-center text-5xl mb-5 group-hover:scale-110 transition-transform overflow-hidden`}>
-              {p.image ? (
-                <img src={p.image} alt={p.title} className="w-16 h-16 object-contain" loading="lazy" />
-              ) : (
-                p.emoji
+  return (
+    <section id="programs" className="overflow-hidden pt-20 md:pt-28">
+      <div className="container">
+        <div className="max-w-2xl lg:mb-[-9rem] lg:max-w-[30rem]">
+          <h2>Four little steps to big school</h2>
+          <p className="mt-4 text-lg">Children start in Play Group and climb to UKG, ready for Class 1. Tap a step to help the duckling up.</p>
+        </div>
+
+        <ol className="mt-24 flex flex-col items-end gap-3 lg:mt-0 lg:flex-row lg:gap-0">
+          {steps.map((s, i) => (
+            <li key={s.title} className={`relative ${s.w} lg:w-1/4 lg:pt-28`}>
+              {active === i && (
+                <motion.div layoutId="duckling" transition={{ type: "spring", stiffness: 170, damping: 15 }} className="pointer-events-none absolute right-5 -top-[62px] z-10 h-20 w-20 lg:left-1/2 lg:right-auto lg:-ml-14 lg:top-2 lg:h-28 lg:w-28">
+                  <motion.svg key={active} viewBox="0 0 100 100" aria-hidden="true" animate={{ y: [0, -46, 0], rotate: [0, -10, 0] }} transition={{ duration: 0.55 }}>{duck}</motion.svg>
+                </motion.div>
               )}
-            </div>
-            <h3 className="text-2xl font-bold mb-2">{p.title}</h3>
-            <p className="text-muted-foreground">{p.desc}</p>
-            <div className="mt-5 inline-flex items-center gap-1 text-sunshine-blue-deep font-bold text-sm">
-              Learn more <span className="group-hover:translate-x-1 transition-transform">→</span>
-            </div>
-          </motion.div>
-        ))}
+              <div className={`${s.bg} ${s.h} relative flex flex-col rounded-t-lg p-6 max-lg:rounded-b-lg`}>
+                <button type="button" onClick={() => setActive(i)} aria-pressed={active === i} className="text-left after:absolute after:inset-0">
+                  <h3 className="text-3xl font-extrabold">{s.title}</h3>
+                </button>
+                <p className="mt-2 max-w-[17rem]">{s.desc}</p>
+                <div className="relative z-[1] mt-auto w-fit pt-2">{ask(s.title, "text-ink")}</div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
-  </section>
-);
+
+      <div className="bg-ink py-14 text-white max-lg:mt-12">
+        <div className="container grid gap-10 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr]">
+          {alongside.map((a) => (
+            <div key={a.title}>
+              <h3>{a.title}</h3>
+              <p className="mb-2 mt-2 max-w-[20rem]">{a.desc}</p>
+              {ask(a.title, "text-sun")}
+            </div>
+          ))}
+          <div className="flex items-center gap-5">
+            <img src={handwriting} alt="" width={512} height={512} loading="lazy" className="h-32 w-32 shrink-0 rounded-full bg-white object-cover" />
+            <div>
+              <h3>Handwriting Classes</h3>
+              <p className="mb-2 mt-2">Neat writing and fine motor skills through fun practice.</p>
+              {ask("Handwriting Classes", "text-sun")}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default Programs;

@@ -89,11 +89,11 @@ const CookieConsent = () => {
       className="fixed bottom-0 left-0 right-0 z-[9999] animate-[slideUp_0.4s_ease-out]"
       style={{ animationFillMode: "both" }}
     >
-      <div className="bg-[#f5f5f5] border-t border-border shadow-lg px-4 py-4 md:px-8 md:py-5">
+      <div className="bg-white border-t-4 border-sun px-4 py-4 md:px-8 md:py-5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center gap-4">
           <p className="text-sm text-foreground/80 flex-1 leading-relaxed">
             We use cookies to improve your browsing experience, remember your preferences, and analyse site traffic. For more information on how we handle your data, please see our{" "}
-            <Link to="/privacy-policy" className="text-[#e91e63] underline hover:opacity-80 transition-opacity">
+            <Link to="/privacy-policy" className="text-[#1746C9] underline hover:opacity-80 transition-opacity">
               Privacy Policy
             </Link>
             .
@@ -105,13 +105,13 @@ const CookieConsent = () => {
           <div className="flex gap-3 shrink-0">
             <button
               onClick={handleAccept}
-              className="px-6 py-2.5 rounded-full bg-[#e91e63] text-white font-semibold text-sm hover:bg-[#c2185b] transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#1746C9] text-white font-semibold text-sm hover:bg-[#0d2d8c] transition-colors"
             >
               Accept
             </button>
             <button
               onClick={handleDecline}
-              className="px-6 py-2.5 rounded-full border-2 border-[#e91e63] text-[#e91e63] font-semibold text-sm hover:bg-[#e91e63]/10 transition-colors"
+              className="px-6 py-2.5 rounded-full border-2 border-[#1746C9] text-[#1746C9] font-semibold text-sm hover:bg-[#1746C9]/10 transition-colors"
             >
               Decline
             </button>
